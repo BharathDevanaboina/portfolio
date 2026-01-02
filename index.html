@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharath Devanaboina - Product Specialist</title>
+    <script src="data.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #6b6b6b;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --border: #e8e4df;
+            --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfbf7 0%, #f8f6f1 100%);
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* FLOATING BACKGROUND */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .float-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -8s;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            top: 50%;
+            right: 10%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) scale(0.9);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER */
+        header {
+            padding: 3rem 0;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            border: 4px solid var(--bg-secondary);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar-placeholder:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .role-tag {
+            display: inline-block;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .bio {
+            max-width: 600px;
+            margin: 1.5rem auto;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        /* GITHUB LINK */
+        .github-link {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+
+        .github-link:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        /* BENTO GRID LAYOUT */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: var(--card-hover-shadow);
+            border-color: var(--accent-light);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* CONTACT CARDS */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .contact-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--card-shadow);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .contact-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px) scale(1.05);
+            border-color: var(--accent);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.2);
+        }
+
+        /* CONTACT FORM */
+        .contact-form {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            max-width: 700px;
+            margin: 3rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--bg-primary);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* EXPERIENCE TIMELINE */
+        .timeline {
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--accent);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateX(5px);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-role {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .timeline-company {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .timeline-period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .timeline-item ul {
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .timeline-item li {
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        /* SKILLS */
+        .skill-chip {
+            display: inline-block;
+            background: #f0f0f5;
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            margin: 0.3rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-chip:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 8px rgba(99, 102, 241, 0.3);
+        }
+
+        /* SECTION HEADERS */
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem;
+            color: var(--text-primary);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+
+        /* STATUS BADGE */
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent-light);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .github-link {
+                top: 1rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* SMOOTH SCROLL */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER ANIMATION */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- GitHub Link -->
+    <a href="https://github.com/bharathdevanaboina/portfolio" target="_blank" class="github-link"
+        title="View on GitHub">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+            <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        </svg>
+    </a>
+
+    <!-- Floating Background -->
+    <div class="floating-bg">
+        <div class="float-blob blob-1"></div>
+        <div class="float-blob blob-2"></div>
+        <div class="float-blob blob-3"></div>
+    </div>
+
+    <div class="container" id="app"></div>
+
+    <script>
+        if (typeof portfolioData === 'undefined') {
+            document.getElementById('app').innerHTML = '<div style="text-align:center; padding:5rem; color:#ef4444;"><h2>⚠️ Data file missing</h2><p>Please ensure data.js is in the same folder as index.html</p></div>';
+        } else {
+            const d = portfolioData;
+            const app = document.getElementById('app');
+
+            // Get initials for avatar
+            const initials = d.personal.name.split(' ').map(n => n[0]).join('');
+
+            let html = `
+                <!-- HEADER -->
+                <header>
+                    <div class="avatar-placeholder">${initials}</div>
+                    <h1>${d.personal.name}</h1>
+                    <span class="role-tag">${d.personal.role}</span>
+                    <p class="bio">${d.personal.summary}</p>
+                </header>
+
+                <!-- CONTACT SECTION -->
+                <section>
+                    <div class="contact-grid">
+                        <a href="mailto:${d.personal.contact.email}" class="contact-card">
+                            <span class="contact-icon">📧</span>
+                            <div>Email</div>
+                        </a>
+                        <a href="${d.personal.contact.linkedin}" target="_blank" class="contact-card">
+                            <span class="contact-icon">💼</span>
+                            <div>LinkedIn</div>
+                        </a>
+                        <div class="contact-card">
+                            <span class="contact-icon">📍</span>
+                            <div>${d.personal.contact.location}</div>
+                        </div>
+                        <div class="contact-card">
+                            <span class="contact-icon">📱</span>
+                            <div>${d.personal.contact.phone}</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- UPCOMING PROJECTS -->
+                ${d.upcoming.length > 0 ? `
+                <section>
+                    <h2 class="section-title">🚀 What I'm Working On</h2>
+                    <div class="bento-grid">
+                        ${d.upcoming.map(item => `
+                            <div class="card">
+                                <span class="status-badge">${item.status}</span>
+                                <h3>${item.title}</h3>
+                                <p style="color: var(--accent); font-size: 0.85rem; margin-bottom: 0.5rem;">${item.date}</p>
+                                <p>${item.description}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+                ` : ''}
+
+                <!-- EXPERIENCE -->
+                <section>
+                    <h2 class="section-title">💼 Professional Experience</h2>
+                    <div class="timeline">
+                        ${d.experience.map(job => `
+                            <div class="timeline-item">
+                                <div class="timeline-header">
+                                    <div>
+                                        <div class="timeline-role">${job.role}</div>
+                                        <div class="timeline-company">${job.company}</div>
+                                    </div>
+                                    <div class="timeline-period">${job.period}</div>
+                                </div>
+                                <ul>
+                                    ${job.achievements.map(a => `<li>${a}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- SKILLS -->
+                <section>
+                    <h2 class="section-title">🛠️ Skills & Expertise</h2>
+                    <div class="bento-grid">
+                        ${Object.entries(d.skills).map(([category, skills]) => `
+                            <div class="card">
+                                <h3>${category}</h3>
+                                <div>
+                                    ${skills.map(skill => `<span class="skill-chip">${skill}</span>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+
+                <!-- EDUCATION & CERTS -->
+                <section>
+                    <h2 class="section-title">🎓 Education & Certifications</h2>
+                    <div class="bento-grid">
+                        <div class="card">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🎓</div>
+                            <h3>Education</h3>
+                            ${d.education.map(edu => `
+                                <div style="margin: 1rem 0; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+                                    <div style="font-weight: 600;">${edu.degree}</div>
+                                    <div style="color: var(--text-secondary); font-size: 0.9rem;">${edu.institution}</div>
+                                    <div style="color: var(--accent); font-size: 0.85rem;">${edu.year}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">🏆</div>
+                            <h3>Certifications</h3>
+                            <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                                ${d.certifications.map(cert => `
+                                    <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); color: var(--text-secondary);">
+                                        ✓ ${cert}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CONTACT FORM -->
+                <section>
+                    <h2 class="section-title">📬 Get In Touch</h2>
+                    <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <!-- Replace YOUR_ACCESS_KEY_HERE with your Web3Forms key -->
+                        <input type="hidden" name="access_key" value="1803a035-23f3-49e1-b994-80ed3cd22df5">
+                        <input type="hidden" name="subject" value="New Contact from Portfolio">
+                        
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </section>
+
+                <!-- FOOTER -->
+                <footer>
+                    <p>Built with care • © 2026 ${d.personal.name}</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+                        <a href="https://github.com/bharathdevanaboina/portfolio" target="_blank" style="color: var(--accent); text-decoration: none;">View Source on GitHub</a>
+                    </p>
+                </footer>
+            `;
+
+            app.innerHTML = html;
+
+            // SCROLL-REVEAL ANIMATION LOGIC
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animatable elements
+            document.querySelectorAll('.card, .contact-card, .timeline-item, .section-title').forEach(el => {
+                observer.observe(el);
+            });
+
+            // STAGGERED CARD ANIMATION
+            document.querySelectorAll('.bento-grid').forEach(grid => {
+                const cards = grid.querySelectorAll('.card');
+                cards.forEach((card, index) => {
+                    card.style.transitionDelay = `${index * 0.1}s`;
+                });
+            });
+
+            // STAGGERED CONTACT CARDS
+            document.querySelectorAll('.contact-card').forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+
+            // STAGGERED TIMELINE ITEMS
+            document.querySelectorAll('.timeline-item').forEach((item, index) => {
+                item.style.transitionDelay = `${index * 0.15}s`;
+            });
+        }
+    </script>
+</body>
+
+</html>
